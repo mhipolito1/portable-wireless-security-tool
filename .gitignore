@@ -1,0 +1,20 @@
+
+# Python virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Private wireless captures and logs
+captures/
+data/private/
+*.pcap
+*.pcapng
+
+# VS Code local settings
+.vscode/
