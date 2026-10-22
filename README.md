@@ -10,9 +10,8 @@ This project uses the LILYGO T-Dongle C5 (ESP32-C5) and Biscuit DIY firmware to 
 The project will also include original Python software for wireless data analysis, threat detection, and security reporting.
 
 ## Hardware
-- LILYGO T-Dongle C5
-- ESP32-C5 microcontroller
-- MicroSD storage
+- LILYGO T-Dongle C5 (ESP32-C5 microcontroller)
+- MicroSD storage (Optional; required for certain features)
 
 ## Software
 - Python
@@ -29,9 +28,10 @@ The project will also include original Python software for wireless data analysi
 
 ## Project Status
 
-Initial development environment setup.
-
-Hardware ordered; awaiting delivery.
+Installed Biscuit DIY firmware on the LILYGO T-Dongle C5.
+Successfully connected the device to the Biscuit Manager application via Bluetooth.
+Developed a Wi-Fi security analyzer to identify weak encryption and potentially suspicious access points.
+Working toward integrating real wireless scan data from the LILYGO into the security analyzer.
 
 ## Disclaimer
 
