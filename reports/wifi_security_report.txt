@@ -1,0 +1,27 @@
+WIRELESS SECURITY ASSESSMENT REPORT
+========================================
+Generated: 2026-10-22  18:21:54
+Data Source: Simulated Wi-Fi scan CSV
+
+Total networks scanned: 5
+Networks requiring review: 3
+
+SECURITY CONFIGURATION SUMMARY
+WPA3: 1
+WPA2: 1
+Open: 2
+WEP: 1
+Other: 0
+
+SECURITY FINDINGS
+- TestNetwork: Open wireless network detected.
+- LegacyNetwork: Outdated WEP encryption detected.
+- OfficeLab: Open wireless network detected.
+
+SECURITY RECOMMENDATIONS
+- Review open networks and their intended use.
+- Replace WEP with WPA2-AES or WPA3.
+- Verify encryption settings and network ownership.
+
+NOTE: These findings are based on simulated data.
+Additional testing is needed to verify actual risks.
