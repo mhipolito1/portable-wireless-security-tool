@@ -1,0 +1,4 @@
+ssid,bssid,security,signal
+HomeLab,02:11:22:33:44:55,WPA3,-48
+GuestNetwork,02:11:22:33:44:66,WPA2,-60
+HomeLab,02:AA:BB:CC:DD:02,Open,-53
