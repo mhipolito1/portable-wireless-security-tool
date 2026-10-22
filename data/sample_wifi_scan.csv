@@ -3,4 +3,4 @@ HomeLab,WPA3,-45
 GuestNetwork,WPA2,-62
 TestNetwork,Open,-70
 LegacyNetwork,WEP,-80
-OfficeLab,WPA2,-55
+OfficeLab,Open,-55
