@@ -2,6 +2,7 @@
 
 import csv
 from pathlib import Path
+from datetime import datetime
 
 #Locate the new CSV file created in the data folder
 project_folder = Path(__file__).resolve().parent.parent
@@ -15,6 +16,10 @@ security_counts = {
     "WEP": 0,
     "Other": 0
 }
+
+#Store security findings for our report
+findings = []
+
 print("=== Wireless Security Analysis ===")
 
 #Open the CSV file and read its information
@@ -23,7 +28,7 @@ with open(csv_file, mode="r", newline="", encoding="utf-8") as file:
 
     for network in networks:
         ssid = network["ssid"]
-        security = network["security"]
+        security = network["security"].strip()
         signal = network["signal"]
 
         print(f"\nNetwork: {ssid}")
@@ -37,9 +42,13 @@ with open(csv_file, mode="r", newline="", encoding="utf-8") as file:
             security_counts["Other"] += 1
 
         if security == "Open":
-            print("WARNING: Open network detected!")
+            finding = f"{ssid}: Open wireless network detected."
+            findings.append(finding)
+            print("WARNING:", finding)
         elif security == "WEP":
-            print("WARNING: Outdated WEP encryption detected!")
+            finding = f"{ssid}: Outdated WEP encryption detected."
+            findings.append(finding)
+            print("WARNING:", finding)
         elif security in ["WPA2", "WPA3"]:
             print("Encrypted network advertised.")
         else:
@@ -60,3 +69,55 @@ for security, count in security_counts.items():
     print(f"{security}: {count}")
 
 print(f"Networks requiring review: {flagged_networks}")
+
+#Create the reports folder if it doesn't exist
+reports_folder = project_folder / "reports"
+reports_folder.mkdir(exist_ok=True)
+
+#Define where to save the report
+report_file = reports_folder / "wifi_security_report.txt"
+
+#Build the report
+report_lines = [
+    "WIRELESS SECURITY ASSESSMENT REPORT",
+    "=" * 40,
+    f"Generated: {datetime.now().strftime('%Y-%m-%d  %H:%M:%S')}",
+    "Data Source: Simulated Wi-Fi scan CSV",
+    "",
+    f"Total networks scanned: {total_networks}",
+    f"Networks requiring review: {flagged_networks}",
+    "",
+    "SECURITY CONFIGURATION SUMMARY"
+]
+
+for security, count in security_counts.items():
+    report_lines.append(f"{security}: {count}")
+
+report_lines.append("")
+report_lines.append("SECURITY FINDINGS")
+
+if findings:
+    for finding in findings:
+        report_lines.append(f"- {finding}")
+else:
+    report_lines.append("No Open or WEP networks detected.")
+
+report_lines.extend([
+    "",
+    "SECURITY RECOMMENDATIONS",
+    "- Review open networks and their intended use.",
+    "- Replace WEP with WPA2-AES or WPA3.",
+    "- Verify encryption settings and network ownership.",
+    "",
+    #Remove once testing with real data
+    "NOTE: These findings are based on simulated data.",
+    "Additional testing is needed to verify actual risks."
+])
+
+#Save the report
+report_file.write_text(
+    "\n".join(report_lines) + "\n",
+    encoding="utf-8"
+)
+
+print(f"\nReport saved to: {report_file}")
