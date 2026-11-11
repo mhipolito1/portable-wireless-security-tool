@@ -16,52 +16,72 @@ def load_scan(filename):
         return list(csv.DictReader(file))
 
 
-#Load the baseline and current scan
-baseline = load_scan("baseline_wifi_scan.csv")
-current = load_scan("current_wifi_scan.csv")
+#Compare current scan data against our baseline
+def compare_scans():
+    baseline = load_scan("baseline_wifi_scan.csv")
+    current = load_scan("current_wifi_scan.csv")
 
-print("=== Wireless Scan Comparison ===")
+    findings = []
 
-#Examine each access point in the current scan
-for network in current:
-    ssid = network["ssid"].strip()
-    bssid = network["bssid"].strip().lower()
-    security = network["security"].strip().upper()
+    for network in current:
+        ssid = network["ssid"].strip()
+        bssid = network["bssid"].strip().lower()
+        security = network["security"].strip().upper()
 
-    #Find previously known access points with this SSID
-    known_networks = [
-        saved for saved in baseline
-        if saved["ssid"].strip() == ssid
-    ]
+        #Find known access points sharing this SSID
+        known_networks = [
+            saved for saved in baseline
+            if saved["ssid"].strip() == ssid
+        ]
 
-    #Find a matching BSSID among the known access points
-    matching_ap = next(
-        (
-            saved for saved in known_networks
-            if saved["bssid"].strip().lower() == bssid
-        ),
-        None
-    )
+        #New SSIDs are not automatically suspicious
+        if not known_networks:
+            continue
 
-    if not known_networks:
-        print(f"\nINFO: New SSID observed: {ssid}")
+        #Check whether this BSSID is already known
+        matching_ap = next(
+            (
+                saved for saved in known_networks
+                if saved["bssid"].strip().lower() == bssid
+            ),
+            None
+        )
 
-    elif matching_ap is None:
-        print(f"\nREVIEW: Unfamiliar BSSID for {ssid}")
-        print(f"BSSID: {bssid}")
-        print(f"Security: {security}")
+        if matching_ap is None:
+            finding = (
+                f"Unfamiliar BSSID for {ssid}: {bssid} "
+                f"(Security: {security})"
+            )
 
-        #Check for open or WEP security on a known SSID
-        if security in ("OPEN", "WEP"):
-            print("WARNING: Insecure configuration on known SSID!")
+            if security in ("OPEN", "WEP"):
+                finding += " - Insecure configuration on known SSID."
 
+            findings.append(finding)
+
+        else:
+            previous_security = (
+                matching_ap["security"].strip().upper()
+            )
+
+            if security != previous_security:
+                finding = (
+                    f"Security changed for {ssid} ({bssid}): "
+                    f"{previous_security} -> {security}"
+                )
+
+                findings.append(finding)
+
+    return findings
+
+
+#Run directly for testing
+if __name__ == "__main__":
+    print("=== Wireless Scan Comparison ===")
+
+    findings = compare_scans()
+
+    if findings:
+        for finding in findings:
+            print(f"REVIEW: {finding}")
     else:
-        print(f"\nKnown access point: {ssid}")
-
-        #Check whether its advertised security has changed
-        previous_security = matching_ap["security"].strip().upper()
-
-        if security != previous_security:
-            print("REVIEW: Security configuration changed!")
-            print(f"Previous: {previous_security}")
-            print(f"Current: {security}")
+        print("No access point comparison findings.")
