@@ -1,4 +1,5 @@
 
+import sys
 import asyncio
 import csv
 from pathlib import Path
@@ -31,7 +32,7 @@ async def main():
 
     if biscuit is None:
         print("Biscuit device not found.")
-        return
+        return 1
 
     #Store scan information
     buffer = bytearray()
@@ -160,7 +161,7 @@ async def main():
 
     except (BleakError, asyncio.TimeoutError) as error:
         print(f"Bluetooth error: {error}")
-        return
+        return 1
 
     #Display the results
     print("\n=== Wi-Fi Inventory Summary ===")
@@ -170,7 +171,7 @@ async def main():
 
     if not access_points:
         print("No valid Wi-Fi records to export.")
-        return
+        return 1
 
     #Save results to a private CSV file
     project_folder = Path(__file__).resolve().parent.parent
@@ -196,4 +197,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    sys.exit(asyncio.run(main()))

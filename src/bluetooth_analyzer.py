@@ -1,5 +1,6 @@
 
 import csv
+import sys
 from pathlib import Path
 from collections import Counter
 from datetime import datetime
@@ -23,7 +24,7 @@ def main():
 
     if not input_file.exists():
         print("ERROR: Bluetooth inventory file not found.")
-        return
+        return 1
 
     #Read the real Bluetooth inventory
     with open(input_file, "r", newline="",
@@ -39,7 +40,7 @@ def main():
 
         if not required.issubset(reader.fieldnames or []):
             print("ERROR: Missing required CSV columns.")
-            return
+            return 1
 
         devices = list(reader)
 
@@ -67,7 +68,7 @@ def main():
             signal = int(device["strongest_signal"])
         except ValueError:
             print("ERROR: Invalid numeric value in inventory.")
-            return
+            return 1
 
         total_observations += observations
         signals.append(signal)
@@ -122,7 +123,8 @@ def main():
     )
 
     print(f"\nReport saved to: {report_file}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -60,11 +60,6 @@ class TestScanComparator(unittest.TestCase):
             all(isinstance(f, str) and f.strip() for f in findings)
         )
 
-
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestScanComparatorScenarios(unittest.TestCase):
 
     def setUp(self):
@@ -167,3 +162,7 @@ class TestScanComparatorScenarios(unittest.TestCase):
         )
 
         self.assertEqual(len(findings), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

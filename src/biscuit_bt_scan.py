@@ -1,6 +1,7 @@
 
 import asyncio
 import csv
+import sys
 from pathlib import Path
 from bleak import BleakScanner, BleakClient
 from bleak.exc import BleakError
@@ -32,7 +33,7 @@ async def main():
 
     if biscuit is None:
         print("Biscuit not found.")
-        return
+        return 1
 
     buffer = bytearray()
     observation_count = 0
@@ -112,7 +113,6 @@ async def main():
                     if name:
                         device["name"] = name
 
-
                 #Display a few example observations
                 if observation_count <= 10:
                     print(
@@ -161,14 +161,13 @@ async def main():
 
     except (BleakError, asyncio.TimeoutError) as error:
         print(f"Bluetooth connection error: {error}")
-        return
+        return 1
 
     print("\n=== Bluetooth Scan Summary ===")
     print(f"Total observations: {observation_count}")
     print(f"Unique observed addresses: {len(unique_addresses)}")
     print(f"Invalid records: {invalid_count}")
 
-    
     #Save the Bluetooth inventory
     if bluetooth_devices:
         project_folder = Path(__file__).resolve().parent.parent
@@ -199,7 +198,10 @@ async def main():
 
     else:
         print("\nNo Bluetooth records available to export.")
+        return 1
+
+    return 0
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    sys.exit(asyncio.run(main()))
