@@ -1,5 +1,6 @@
 
 import csv
+import argparse
 from pathlib import Path
 from datetime import datetime
 from collections import Counter
@@ -10,8 +11,20 @@ from scan_comparator import compare_scans
 #Locate the main project folder
 project_folder = Path(__file__).resolve().parent.parent
 
-#Choose "live" or "sample"
-DATA_MODE = "live"
+
+#Choose the data mode from the command line
+parser = argparse.ArgumentParser(
+    description="Analyze Wi-Fi security data"
+)
+
+parser.add_argument(
+    "--mode",
+    choices=["live", "sample"],
+    default="live"
+)
+
+args = parser.parse_args()
+DATA_MODE = args.mode
 
 if DATA_MODE == "live":
     csv_file = project_folder / "data" / "private" / "live_wifi_scan.csv"
