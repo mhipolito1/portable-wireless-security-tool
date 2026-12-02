@@ -21,42 +21,42 @@ The project contains Python software for wireless data analysis, threat detectio
 
 ## Features
 - Wi-Fi Network Discovery and Security Analysis 
-  Collects real Wi-Fi observations from the LILYGO.
-  Identifies unique access points using their BSSIDs.
-  Records SSIDs, BSSIDs, signal strength, channels, and security configurations.
-  Classifies security types including WPA2, WPA3, Open, and WEP.
-  Flags potentially insecure or unrecognized configurations for further review.
-  Generates Wi-Fi security assessment reports.
+  - Collects real Wi-Fi observations from the LILYGO.
+  - Identifies unique access points using their BSSIDs.
+  - Records SSIDs, BSSIDs, signal strength, channels, and security configurations.
+  - Classifies security types including WPA2, WPA3, Open, and WEP.
+  - Flags potentially insecure or unrecognized configurations for further review.
+  - Generates Wi-Fi security assessment reports.
 - Bluetooth Device Discovery and Analysis
-  Collects real Bluetooth observations from the LILYGO.
-  Organizes devices by observed Bluetooth address and type.
-  Records device names, signal strength, and observation counts.
-  Generates Bluetooth observation reports.
+  - Collects real Bluetooth observations from the LILYGO.
+  - Organizes devices by observed Bluetooth address and type.
+  - Records device names, signal strength, and observation counts.
+  - Generates Bluetooth observation reports.
 - Wi-Fi Baseline Comparison (In Progress)
-  Compares baseline and current Wi-Fi scans.
-  Detects unfamiliar BSSIDs advertising known SSIDs.
-  Identifies changes in advertised security configurations.
-  Uses simulated data to demonstrate detection without modifying real networks.
+  - Compares baseline and current Wi-Fi scans.
+  - Detects unfamiliar BSSIDs advertising known SSIDs.
+  - Identifies changes in advertised security configurations.
+  - Uses simulated data to demonstrate detection without modifying real networks.
 
 ## Project Structure
 
 The Python application is organized into separate scripts for scanning, analysis, and reporting.
 
-src/run_live_assessment.py — Runs the complete Wi-Fi and Bluetooth assessment.
-src/biscuit_wifi_inventory.py and src/biscuit_bt_scan.py — Collect and organize wireless observations.
-src/wifi_analyzer.py and src/bluetooth_analyzer.py — Analyze collected data and generate reports.
-src/security_classifier.py — Classifies Wi-Fi security configurations.
-src/scan_comparator.py — STILL TESTING: Currently compares simulated Wi-Fi scans.
-tests/ — Contains automated Python tests.
-data/ — Contains simulated datasets and a private directory for live observations.
+- src/run_live_assessment.py — Runs the complete Wi-Fi and Bluetooth assessment.
+- src/biscuit_wifi_inventory.py and src/biscuit_bt_scan.py — Collect and organize wireless observations.
+- src/wifi_analyzer.py and src/bluetooth_analyzer.py — Analyze collected data and generate reports.
+- src/security_classifier.py — Classifies Wi-Fi security configurations.
+- src/scan_comparator.py — STILL TESTING: Currently compares simulated Wi-Fi scans.
+- tests/ — Contains automated Python tests.
+- data/ — Contains simulated datasets and a private directory for live observations.
 
 ## Project Status
 
-Installed Biscuit DIY firmware on the LILYGO T-Dongle C5.
-Successfully connected the device to the Biscuit Manager application via Bluetooth.
-Developed a Wi-Fi security analyzer to identify weak encryption and potentially suspicious access points.
-Integrated real Wi-Fi and Bluetooth scan data from the LILYGO into the Python application for automated analysis and reporting.
-Future improvements include integrating real Wi-Fi scans into comparison feature and improving Bluetooth connection reliability. 
+- Installed Biscuit DIY firmware on the LILYGO T-Dongle C5.
+- Successfully connected the device to the Biscuit Manager application via Bluetooth.
+- Developed a Wi-Fi security analyzer to identify weak encryption and potentially suspicious access points.
+- Integrated real Wi-Fi and Bluetooth scan data from the LILYGO into the Python application for automated analysis and reporting.
+- Future improvements include integrating real Wi-Fi scans into comparison feature and improving Bluetooth connection reliability. 
 
 ## Disclaimer
 
